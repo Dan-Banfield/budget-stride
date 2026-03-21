@@ -1,5 +1,3 @@
-// For defining multi-select questions.
-
 export type EmploymentStatus =
   | "employed"
   | "unemployedStudent"
@@ -20,7 +18,7 @@ export type HousingInfo =
   | "withParents"
   | "withPartner";
 
-export type CutbackPreference = "yes" | "no";
+export type CutbackPreference = "yes" | "maybe" | "no";
 
 export type SafetyNetLevel = "none" | "some" | "comfortable";
 
@@ -28,6 +26,7 @@ export type PrimaryGoal =
   | "saveMoney"
   | "controlSpending"
   | "debtPayment"
+  | "mindfulness";
 
 export type WillingnessToChange = "high" | "medium" | "low";
 
@@ -43,15 +42,17 @@ export interface OnboardingAnswers {
   age?: number;
 
   employmentStatus?: EmploymentStatus;
+  otherSelected?: string;
 
-  incomeAmount?: number;
+  incomeSource?: string;
 
   supportIncome?: boolean;
-  supportIncomeFrequency?: SupportIncomeFrequency;
+  supportIncomeVolume?: string;
 
   housingInfo?: HousingInfo;
 
-  essentialSubscriptions?: number;
+  debtRepayments?: boolean;
+  essentialSubscriptionsWhitelist?: string;
 
   smokingStatus?: boolean;
   wantsToReduceSmoking?: CutbackPreference;
@@ -61,6 +62,8 @@ export interface OnboardingAnswers {
 
   nightsOutStatus?: boolean;
   wantsToReduceNightsOut?: CutbackPreference;
+
+  overspendAreas?: string;
 
   safetyNet?: SafetyNetLevel;
 
