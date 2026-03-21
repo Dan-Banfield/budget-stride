@@ -37,7 +37,7 @@ export function useSpending() {
     await getSpending()
   }
 
-  async function deleteSpending(spendingId: number) {
+  async function deleteSpending(spendingId: string) {
     const { error } = await supabase
       .from('spending_instance')
       .delete()
