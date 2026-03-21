@@ -8,7 +8,7 @@ import { Platform } from "react-native";
 export async function requestNotificationPermissionsAsync() {
   if (Platform.OS == "android") {
     await Notifications.setNotificationChannelAsync("default", {
-      name: "",
+      name: "Spending Alerts",
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
       // Unsure what this refers to, will test and change later
