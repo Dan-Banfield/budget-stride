@@ -1,27 +1,25 @@
-/**
- * import device storage to save login session on the user's phone
- * import superbase function
- */
-
-import AsyncStorage from '@react-native-async-storage/async-storage'
 import { createClient } from '@supabase/supabase-js'
+import { Platform } from 'react-native'
 
-/**
- * project url and public key for db
- */
+
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!
 const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!
 
 
-/**
- * establish connection with database
- */
+const getStorage = () => {
+  if (Platform.OS === 'web') {
+    return undefined
+  }
+  const { default: AsyncStorage } = require('@react-native-async-storage/async-storage')
+  return AsyncStorage
+}
+
 
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
-    storage: AsyncStorage,
+    storage: getStorage(),
     autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
+    persistSession: Platform.OS !== 'web',
+    detectSessionInUrl: Platform.OS === 'web',
   }
 })
