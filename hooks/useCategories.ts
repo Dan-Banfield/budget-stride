@@ -1,5 +1,7 @@
 /**
  * the structure for all of these query hooks is basically the same as the last one
+ * 
+ * honestly don't think this hook will ever be used 
  */
 
 import { useState } from 'react'
