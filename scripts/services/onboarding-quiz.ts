@@ -1,4 +1,4 @@
-import { OnboardingAnswers } from "./onboarding.types.ts";
+import { OnboardingAnswers } from "./onboarding.types";
 
 /**
  * Flags question type for UI implementation.
@@ -81,6 +81,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     description: "You can skip this step if desired \n (but it would help!).",
     type: "textbox",
     required: false,
+    shouldAsk: (a) => a.employmentStatus === "other"
   },
 
   {
