@@ -10,6 +10,7 @@ import "react-native-reanimated";
 
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
+// Creates a notification handler to tell the app to still display notifications even if the app is active
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
