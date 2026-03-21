@@ -43,7 +43,7 @@ export default function RootLayout() {
         await requestNotificationPermissionsAsync();
 
         // Step 2: Feed it a test transaction
-        const testTransaction = "£42.50 at The Slug and Lettuce";
+        const testTransaction = "£2.50 at Wetherspoons";
 
         // Step 3: Generate the sassy text via Groq
         const notificationBody =
@@ -52,7 +52,7 @@ export default function RootLayout() {
         // Step 4: Fire the local push notification!
         if (notificationBody) {
           await sendLocalNotificationAsync(
-            "💸 Spending Alert",
+            "🚨 Spending Alert!",
             notificationBody,
           );
         }
