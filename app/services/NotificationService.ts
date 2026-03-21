@@ -5,7 +5,7 @@ import { Platform } from "react-native";
  * Requests the notification permission from the OS.
  * Must be called before sending notifications.
  */
-export async function requestNotificationPermissions() {
+export async function requestNotificationPermissionsAsync() {
   if (Platform.OS == "android") {
     await Notifications.setNotificationChannelAsync("default", {
       name: "",
@@ -26,4 +26,20 @@ export async function requestNotificationPermissions() {
 
     return resultingStatus;
   }
+}
+
+/**
+ * Immediately sends a push notification to the device with the given parameters.
+ * @param title The header for the notification to send.
+ * @param body The content of the notification to send.
+ */
+export async function sendLocalNotificationAsync(title: string, body: string) {
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: title,
+      body: body,
+      data: { route: "SomeSpecificScreen" }, // Useful for deep linking later
+    },
+    trigger: null,
+  });
 }
