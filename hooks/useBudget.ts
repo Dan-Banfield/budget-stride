@@ -20,7 +20,7 @@ export function useBudget() {
     budgetName: string,
     budgetContext: string,
     budgetDeadline: string,
-    aiDeadline: string
+    budgetAmount: number,
   ) {
     const { error } = await supabase
       .from('new_budget')
@@ -28,8 +28,18 @@ export function useBudget() {
         budget_name: budgetName,
         budget_context: budgetContext,
         budget_deadline: budgetDeadline,
-        ai_deadline: aiDeadline
+        budget_amount: budgetAmount,
+        ai_deadline: null
       })
+    if (error) throw error
+    await getBudgets()
+  }
+
+  async function updateAiDeadline(budgetId: string, aiDeadline: string) {
+    const { error } = await supabase
+      .from('new_budget')
+      .update({ ai_deadline: aiDeadline })
+      .eq('budget_id', budgetId)
     if (error) throw error
     await getBudgets()
   }
@@ -48,6 +58,7 @@ export function useBudget() {
     loading,
     getBudgets,
     addBudget,
+    updateAiDeadline,
     deleteBudget
   }
 }
