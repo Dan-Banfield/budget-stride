@@ -1,10 +1,11 @@
-// https://docs.expo.dev/guides/using-eslint/
-const { defineConfig } = require('eslint/config');
-const expoConfig = require('eslint-config-expo/flat');
-
-module.exports = defineConfig([
-  expoConfig,
-  {
-    ignores: ['dist/*'],
+module.exports = {
+  extends: [
+    "expo",
+    "plugin:@typescript-eslint/recommended", // Adds TS rules
+  ],
+  parser: "@typescript-eslint/parser", // Tells ESLint how to read TS
+  plugins: ["@typescript-eslint"],
+  rules: {
+    "@typescript-eslint/no-explicit-any": "warn",
   },
-]);
+};
