@@ -22,9 +22,12 @@ export function useBudget() {
     budgetDeadline: string,
     budgetAmount: number,
   ) {
+    const { data: { user } } = await supabase.auth.getUser()
+
     const { error } = await supabase
       .from('new_budget')
       .insert({
+        user_id: user?.id,
         budget_name: budgetName,
         budget_context: budgetContext,
         budget_deadline: budgetDeadline,
