@@ -48,3 +48,16 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+
+## How to Run budget-stride
+
+Inside the terminal: npx expo start --localhost
+
+You should see a QR code that can be scanned, or type in the terminal: a
+
+This will connect you to a linked android device
+
+(using an android emmulator, or expo go on an android device)
+
+Do NOT attempt to us the web version. If using an emmulator, the reccomendation is 'Pixel 8' on Android 15.0. This can be activated using the Android studios app. 
