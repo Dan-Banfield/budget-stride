@@ -54,7 +54,6 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     description: "This will be used to personalise your preferences.",
     type: "number",
     placeholder: "18",
-    required: true,
   },
   {
     id: "employmentStatus",
