@@ -45,33 +45,48 @@ export default function Index() {
     if (!isAnswered()) return;
 
     // Validate userName
-    if (currentQuestion.id === 'userName') {
-      const userName = answers.userName!
+    if (currentQuestion.id === "userName") {
+      const userName = answers.userName!;
       if (userName.length > 16) {
-        Alert.alert('Invalid Username', 'Username must be 16 characters or less')
-        return
+        Alert.alert(
+          "Invalid Username",
+          "Username must be 16 characters or less",
+        );
+        return;
       }
       if (/\s/.test(userName)) {
-        Alert.alert('Invalid Username', 'Username cannot contain spaces')
-        return
+        Alert.alert("Invalid Username", "Username cannot contain spaces");
+        return;
       }
     }
 
     // Validate password and create account
-    if (currentQuestion.id === 'password') {
-      const password = answers.password!
+    if (currentQuestion.id === "password") {
+      const password = answers.password!;
       if (password.length < 6) {
-        Alert.alert('Invalid Password', 'Password must be at least 6 characters')
-        return
+        Alert.alert(
+          "Invalid Password",
+          "Password must be at least 6 characters",
+        );
+        return;
       }
       try {
         setLoading(true);
-        await signUp(answers.userName!, answers.password!)
+        await signUp(answers.userName!, answers.password!);
       } catch (error: any) {
-        if (error.message?.includes('already registered') || error.message?.includes('already exists')) {
-          Alert.alert('Username Taken', 'That username is already taken, please choose another')
+        if (
+          error.message?.includes("already registered") ||
+          error.message?.includes("already exists")
+        ) {
+          Alert.alert(
+            "Username Taken",
+            "That username is already taken, please choose another",
+          );
         } else {
-          Alert.alert('Signup Failed', error.message ?? 'Something went wrong, please try again')
+          Alert.alert(
+            "Signup Failed",
+            error.message ?? "Something went wrong, please try again",
+          );
         }
         return;
       } finally {
@@ -85,15 +100,9 @@ export default function Index() {
         setLoading(true);
         await generateAndStoreContext(answers);
         console.log("Onboarding complete!");
-<<<<<<< HEAD
         router.replace("/(tabs)/budgets");
       } catch (error) {
         console.error("Context generation failed:", error);
-=======
-        // TODO: navigate to main app
-      } catch (error: any) {
-        Alert.alert('Error', 'Failed to set up your profile. Please try again.')
->>>>>>> main
       } finally {
         setLoading(false);
       }
@@ -120,7 +129,9 @@ export default function Index() {
   return (
     <View style={{ flex: 1 }}>
       {loading ? (
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
           <Text>Setting up your profile...</Text>
         </View>
       ) : (
