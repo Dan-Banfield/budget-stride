@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
@@ -44,13 +44,35 @@ export default function Index() {
     if (!currentQuestion) return;
     if (!isAnswered()) return;
 
-    // After password question, create account immediately
-    if (currentQuestion.id === "password") {
+    // Validate userName
+    if (currentQuestion.id === 'userName') {
+      const userName = answers.userName!
+      if (userName.length > 16) {
+        Alert.alert('Invalid Username', 'Username must be 16 characters or less')
+        return
+      }
+      if (/\s/.test(userName)) {
+        Alert.alert('Invalid Username', 'Username cannot contain spaces')
+        return
+      }
+    }
+
+    // Validate password and create account
+    if (currentQuestion.id === 'password') {
+      const password = answers.password!
+      if (password.length < 6) {
+        Alert.alert('Invalid Password', 'Password must be at least 6 characters')
+        return
+      }
       try {
         setLoading(true);
-        await signUp(answers.userName!, answers.password!);
-      } catch (error) {
-        console.error("Signup failed:", error);
+        await signUp(answers.userName!, answers.password!)
+      } catch (error: any) {
+        if (error.message?.includes('already registered') || error.message?.includes('already exists')) {
+          Alert.alert('Username Taken', 'That username is already taken, please choose another')
+        } else {
+          Alert.alert('Signup Failed', error.message ?? 'Something went wrong, please try again')
+        }
         return;
       } finally {
         setLoading(false);
@@ -63,9 +85,15 @@ export default function Index() {
         setLoading(true);
         await generateAndStoreContext(answers);
         console.log("Onboarding complete!");
+<<<<<<< HEAD
         router.replace("/(tabs)/budgets");
       } catch (error) {
         console.error("Context generation failed:", error);
+=======
+        // TODO: navigate to main app
+      } catch (error: any) {
+        Alert.alert('Error', 'Failed to set up your profile. Please try again.')
+>>>>>>> main
       } finally {
         setLoading(false);
       }
@@ -90,22 +118,24 @@ export default function Index() {
   }
 
   return (
-    <View
-      style={{
-        flex: 1,
-      }}
-    >
-      <SafeAreaView style={{ flex: 1 }}>
-        <QuestionRenderer
-          question={currentQuestion}
-          answers={answers}
-          onChange={handleChange}
-          onContinue={handleContinue}
-          canContinue={isAnswered()}
-        />
-      </SafeAreaView>
+    <View style={{ flex: 1 }}>
+      {loading ? (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <Text>Setting up your profile...</Text>
+        </View>
+      ) : (
+        <SafeAreaView style={{ flex: 1 }}>
+          <QuestionRenderer
+            question={currentQuestion}
+            answers={answers}
+            onChange={handleChange}
+            onContinue={handleContinue}
+            canContinue={isAnswered()}
+          />
+        </SafeAreaView>
+      )}
 
-      {currentIndex > 0 ? (
+      {currentIndex > 0 && !loading ? (
         <Pressable
           onPress={handleBack}
           style={{

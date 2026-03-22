@@ -1,13 +1,12 @@
 import { OnboardingAnswers } from "./onboarding.types";
 
 export type QuestionType =
-  | "text" // Single line text answer.
-  | "number" // Integer input with stepper widget
-  | "value" // Amount of Money, marked with £
-  | "single-select" // Dropdown of pre-defined answers in onboarding.types.ts
-  | "boolean" // Yes/No toggles
-  | "textbox" // Multi-line text answer.
-  | "password"; // Bespoke to allow for Secure Password Entry
+  | "text"
+  | "number"
+  | "value"
+  | "single-select"
+  | "boolean"
+  | "textbox";
 
 export interface QuestionOption {
   label: string;
@@ -27,9 +26,9 @@ export interface OnboardingQuestion {
 
 export const onboardingQuestions: OnboardingQuestion[] = [
   {
-    id: "username",
-    label: "Choose a username",
-    description: "Max 16 characters, no spaces",
+    id: "userName",
+    label: "Hi! What's your name?",
+    description: "This will be your username and how the agent addresses you. Max 16 characters, no spaces.",
     type: "text",
     required: true,
   },
@@ -41,23 +40,9 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     required: true,
   },
   {
-    id: "userName",
-    label: "Hi! What's your name?",
-    type: "text",
-    required: true,
-  },
-
-  {
-    id: "password",
-    label: (a) => `Hey, ${a.userName ?? "there"}! Let's set a password for your account!`,
-    description: "We do love security...",
-    type: "password",
-    required: true,
-  },
-
-  {
     id: "agentName",
-    label: `It seems I've forgotten my name... do you know it?`,
+    label: (a) =>
+      `Hey, ${a.userName ?? "there"}! I forgot my name... do you know it?`,
     type: "text",
     required: true,
   },
@@ -191,7 +176,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "overspendAreas",
     label: "What do you feel you overspend on?",
-    description: "If you're unsure, you can skip this question, however this.",
+    description: "If you're unsure, you can skip this question.",
     type: "textbox",
   },
   {
