@@ -22,9 +22,12 @@ export function useSpending() {
     date: string,
     time: string
   ) {
+    const { data: { user } } = await supabase.auth.getUser()
+
     const { error } = await supabase
       .from('spending_instance')
       .insert({
+        user_id: user?.id,
         purchase_amount: amount,
         category_name: categoryName,
         purchase_date: date,
@@ -34,7 +37,7 @@ export function useSpending() {
     await getSpending()
   }
 
-  async function deleteSpending(spendingId: number) {
+  async function deleteSpending(spendingId: string) {
     const { error } = await supabase
       .from('spending_instance')
       .delete()

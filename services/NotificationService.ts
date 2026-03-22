@@ -11,7 +11,6 @@ export async function requestNotificationPermissionsAsync() {
       name: "Spending Alertsa",
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
-      // Unsure what this refers to, will test and change later
       lightColor: "#FF231F7C",
     });
 
@@ -38,7 +37,7 @@ export async function sendLocalNotificationAsync(title: string, body: string) {
     content: {
       title: title,
       body: body,
-      data: { route: "SomeSpecificScreen" }, // Useful for deep linking later
+      data: { route: "SomeSpecificScreen" },
     },
     trigger: null,
   });
