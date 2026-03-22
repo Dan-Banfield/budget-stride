@@ -7,7 +7,7 @@ import { OnboardingAnswers } from "../../../services/onboarding.types";
 import OnboardingAge from "./onboarding-age";
 import OnboardingBoolean from "./onboarding-boolean";
 import OnboardingLayout from "./onboarding-layout";
-import OnboardingText from "./onboarding-oneline";
+import OnboardingPassword from "./onboarding-password";
 import OnboardingSelect from "./onboarding-select";
 import OnboardingTextbox from "./onboarding-textbox";
 import OnboardingMoney from "./onboarding-value";
@@ -44,14 +44,12 @@ export default function QuestionRenderer({
 
   const renderInput = () => {
     switch (question.type) {
-      case "text":
       case "password":
         return (
-          <OnboardingText
+          <OnboardingPassword
             value={typeof value === "string" ? value : ""}
             onChange={(newValue) => onChange(question.id, newValue)}
             placeholder={question.placeholder}
-            type={question.type}
           />
         );
 

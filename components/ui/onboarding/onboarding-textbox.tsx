@@ -12,7 +12,7 @@ export default function OnboardingTextbox({
   value,
   onChange,
   placeholder = "Type your answer...",
-  maxLength = 500,
+  maxLength = 50,
 }: OnboardingTextboxProps) {
   return (
     <View style={styles.wrapper}>

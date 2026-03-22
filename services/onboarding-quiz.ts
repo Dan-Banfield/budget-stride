@@ -6,7 +6,8 @@ export type QuestionType =
   | "value"
   | "single-select"
   | "boolean"
-  | "textbox";
+  | "textbox"
+  | "password";
 
 export interface QuestionOption {
   label: string;
@@ -30,21 +31,21 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     label: "Hey there! What's your name?",
     description:
       "This will be your username, and is how Horsey will addresses you!\n(Maximum 16 characters, and no spaces!)",
-    type: "text",
+    type: "textbox",
     required: true,
   },
   {
     id: "password",
     label: `Nice to meet you! Now, choose a password...`,
-    description: "Must be at least 6 characters",
-    type: "text", // TODO: change to a password box
+    description: "Make sure it's secure!",
+    type: "password", // TODO: change to a password box
     required: true,
   },
   {
     id: "agentName",
     label: (a) =>
       `Hey, ${a.userName ?? ""}, I forgot my name... what're you gonna call me?`,
-    type: "text",
+    type: "textbox",
     required: true,
   },
   {
@@ -82,7 +83,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
       "What is the name of your employer as it appears in your bank statements?",
     description: (a) =>
       `This will help ${a.agentName ?? "the Agent"} interpret your statements`,
-    type: "text",
+    type: "textbox",
     shouldAsk: (a) =>
       a.employmentStatus === "employed" ||
       a.employmentStatus === "employedStudent",
@@ -193,6 +194,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
       { label: "Some", value: "some" },
       { label: "Comfortable", value: "comfortable" },
     ],
+    required: true,
   },
   {
     id: "primaryGoal",
