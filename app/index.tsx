@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedView } from "@/components/themed-view";
 import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
+import { useAuth } from "@/hooks/useAuth";
+import { generateAndStoreContext } from "@/services/generateContext";
 import { onboardingQuestions } from "@/services/onboarding-quiz";
 import { OnboardingAnswers } from "@/services/onboarding.types";
 
@@ -11,7 +12,7 @@ export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
-  const { signUp } = useAuth()
+  const { signUp } = useAuth();
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -43,34 +44,34 @@ export default function Index() {
     if (!isAnswered()) return;
 
     // After password question, create account immediately
-    if (currentQuestion.id === 'password') {
+    if (currentQuestion.id === "password") {
       try {
-        setLoading(true)
-        await signUp(answers.username!, answers.password!)
+        setLoading(true);
+        await signUp(answers.userName!, answers.password!);
       } catch (error) {
-        console.error('Signup failed:', error)
-        return
+        console.error("Signup failed:", error);
+        return;
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
     }
 
     // Last question — generate context
     if (currentIndex === visibleQuestions.length - 1) {
       try {
-        setLoading(true)
-        await generateAndStoreContext(answers)
-        console.log('Onboarding complete!')
+        setLoading(true);
+        await generateAndStoreContext(answers);
+        console.log("Onboarding complete!");
         // TODO: navigate to main app
       } catch (error) {
-        console.error('Context generation failed:', error)
+        console.error("Context generation failed:", error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-      return
+      return;
     }
 
-    setCurrentIndex((prev) => prev + 1)
+    setCurrentIndex((prev) => prev + 1);
   };
 
   const handleBack = () => {
@@ -88,7 +89,7 @@ export default function Index() {
   }
 
   return (
-    <ThemedView
+    <View
       style={{
         flex: 1,
       }}
