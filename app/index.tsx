@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { generateAndStoreContext } from "@/services/generateContext";
 import { onboardingQuestions } from "@/services/onboarding-quiz";
 import { OnboardingAnswers } from "@/services/onboarding.types";
+import { router } from "expo-router";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
@@ -62,7 +63,7 @@ export default function Index() {
         setLoading(true);
         await generateAndStoreContext(answers);
         console.log("Onboarding complete!");
-        // TODO: navigate to main app
+        router.replace("/(tabs)/budgets");
       } catch (error) {
         console.error("Context generation failed:", error);
       } finally {
