@@ -5,13 +5,18 @@ interface OnboardingTextProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  type?: string; 
 }
 
 export default function OnboardingText({
   value,
   onChange,
   placeholder = "Type your answer...",
+  type, 
 }: OnboardingTextProps) {
+  
+  const isPassword = type === "password";
+
   return (
     <View style={styles.wrapper}>
       <TextInput
@@ -20,7 +25,11 @@ export default function OnboardingText({
         placeholder={placeholder}
         placeholderTextColor="#A67B5B"
         style={styles.input}
-        autoCapitalize="sentences"
+        
+        secureTextEntry={isPassword} 
+        autoCapitalize={isPassword ? "none" : "sentences"}
+        autoCorrect={!isPassword}
+        
         returnKeyType="done"
       />
     </View>

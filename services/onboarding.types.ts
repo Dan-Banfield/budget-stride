@@ -37,6 +37,7 @@ export type AccountabilityStyle =
   | "rude";
 
 export interface OnboardingAnswers {
+  password?: string;
   userName?: string;
   agentName?: string;
   age?: number;

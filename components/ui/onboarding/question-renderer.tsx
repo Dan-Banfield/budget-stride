@@ -45,11 +45,13 @@ export default function QuestionRenderer({
   const renderInput = () => {
     switch (question.type) {
       case "text":
+      case "password":
         return (
           <OnboardingText
             value={typeof value === "string" ? value : ""}
             onChange={(newValue) => onChange(question.id, newValue)}
             placeholder={question.placeholder}
+            type={question.type}
           />
         );
 
