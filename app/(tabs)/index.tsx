@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-
 import QuestionRenderer from "../../components/ui/onboarding/question-renderer";
 import { onboardingQuestions } from "../../services/onboarding-quiz";
 import { OnboardingAnswers } from "../../services/onboarding.types";
+import { generateAndStoreContext } from "../../services/generateContext";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(false)
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -29,23 +30,29 @@ export default function Index() {
 
   const isAnswered = () => {
     if (!currentQuestion) return false;
-
     const value = answers[currentQuestion.id];
-
     if (!currentQuestion.required) return true;
-
     return value !== undefined && value !== null && value !== "";
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (!currentQuestion) return;
-
     if (!isAnswered()) return;
 
     if (currentIndex < visibleQuestions.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      console.log("Onboarding complete:", answers);
+      // Last question — generate context and store in db
+      try {
+        setLoading(true)
+        await generateAndStoreContext(answers)
+        console.log("Onboarding complete and context stored!")
+        // TODO: navigate to main app here
+      } catch (error) {
+        console.error("Failed to generate context:", error)
+      } finally {
+        setLoading(false)
+      }
     }
   };
 
@@ -65,15 +72,21 @@ export default function Index() {
 
   return (
     <View style={{ flex: 1 }}>
-      <QuestionRenderer
-        question={currentQuestion}
-        answers={answers}
-        onChange={handleChange}
-        onContinue={handleContinue}
-        canContinue={isAnswered()}
-      />
+      {loading ? (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <Text>Setting up your profile...</Text>
+        </View>
+      ) : (
+        <QuestionRenderer
+          question={currentQuestion}
+          answers={answers}
+          onChange={handleChange}
+          onContinue={handleContinue}
+          canContinue={isAnswered()}
+        />
+      )}
 
-      {currentIndex > 0 ? (
+      {currentIndex > 0 && !loading ? (
         <Pressable
           onPress={handleBack}
           style={{
