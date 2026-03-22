@@ -67,7 +67,8 @@ export default function QuestionRenderer({
       case "number":
         return (
           <OnboardingAge
-            value={typeof value === "number" ? value : 0}
+            value={typeof value === "number" ? value : 18}
+            min={8}
             onChange={(newValue) => onChange(question.id, newValue)}
           />
         );
