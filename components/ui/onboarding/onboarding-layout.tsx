@@ -1,3 +1,4 @@
+import React from "react";
 import {
     Image,
     Keyboard,
@@ -22,9 +23,6 @@ interface OnboardingLayoutProps {
   children: React.ReactNode;
 }
 
-/**
- * Handle the background layer and buttons that are consistent across all Onboarding views.
- */
 export default function OnboardingLayout({
   title,
   description,
@@ -35,53 +33,50 @@ export default function OnboardingLayout({
 }: OnboardingLayoutProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={80}
-      >
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={{ flex: 1 }}>
-            
-            {/* Top Bar */}
-            <View style={styles.topBar}>
-              <Text style={styles.topBarText}>Onboarding</Text>
-            </View>
-
-            {/* Content */}
-            <ScrollView
-              contentContainerStyle={styles.scrollContent}
-              keyboardShouldPersistTaps="handled"
-            >
-              <View style={styles.content}>
-                <Text style={styles.title}>{title}</Text>
-
-                {description ? (
-                  <Text style={styles.description}>{description}</Text>
-                ) : null}
-
-                <View style={styles.inputArea}>{children}</View>
-
-                <View style={styles.imageWrapper}>
-                  <Image source={horseImage} style={styles.image} resizeMode="cover" />
-                </View>
-
-                <Pressable
-                  onPress={onContinue}
-                  disabled={continueDisabled}
-                  style={[
-                    styles.continueButton,
-                    continueDisabled && styles.continueButtonDisabled,
-                  ]}
-                >
-                  <Text style={styles.continueButtonText}>{buttonLabel}</Text>
-                </Pressable>
-              </View>
-            </ScrollView>
-
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={{ flex: 1 }}>
+          <View style={styles.topBar}>
+            <Text style={styles.topBarText}>Onboarding</Text>
           </View>
-        </TouchableWithoutFeedback>
-      </KeyboardAvoidingView>
+
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+          >
+            <View style={styles.content}>
+              <Text style={styles.title}>{title}</Text>
+
+              {description ? (
+                <Text style={styles.description}>{description}</Text>
+              ) : null}
+
+              <View style={styles.inputArea}>{children}</View>
+
+              <View style={styles.imageWrapper}>
+                <Image source={horseImage} style={styles.image} resizeMode="cover" />
+              </View>
+            </View>
+          </ScrollView>
+
+          <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={20}
+          >
+            <View style={styles.buttonContainer}>
+              <Pressable
+                onPress={onContinue}
+                disabled={continueDisabled}
+                style={[
+                  styles.continueButton,
+                  continueDisabled && styles.continueButtonDisabled,
+                ]}
+              >
+                <Text style={styles.continueButtonText}>{buttonLabel}</Text>
+              </Pressable>
+            </View>
+          </KeyboardAvoidingView>
+        </View>
+      </TouchableWithoutFeedback>
     </SafeAreaView>
   );
 }
@@ -139,9 +134,16 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
+  buttonContainer: {
+    padding: 16,
+    backgroundColor: "#F5F5DC",
+    borderTopWidth: 1,
+    borderColor: "#E4D5B4",
+  },
   continueButton: {
     width: "100%",
     maxWidth: 340,
+    alignSelf: "center",
     paddingVertical: 16,
     borderRadius: 12,
     backgroundColor: "#A67B5B",

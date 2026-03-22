@@ -193,7 +193,6 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     id: "overspendAreas",
     label: "What do you feel you overspend on?",
     description: "If you're unsure, you can skip this question, however this.",
-    placeholder: "User neglected to answer; likely feels they do not overspend on any particular area.",
     type: "textbox", 
   },
 
