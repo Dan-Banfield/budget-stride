@@ -16,7 +16,7 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
     storage: getStorage(),
     autoRefreshToken: true,
-    persistSession: true,  // always true now, not just mobile
+    persistSession: true,  
     detectSessionInUrl: Platform.OS === 'web',
   }
 })
