@@ -2,8 +2,8 @@ import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import QuestionRenderer from "../../components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "../../scripts/services/onboarding-quiz";
-import { OnboardingAnswers } from "../../scripts/services/onboarding.types";
+import { onboardingQuestions } from "../../services/onboarding-quiz";
+import { OnboardingAnswers } from "../../services/onboarding.types";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
