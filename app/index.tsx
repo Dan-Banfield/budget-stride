@@ -8,10 +8,10 @@ import { onboardingQuestions } from "@/services/onboarding-quiz";
 import { OnboardingAnswers } from "@/services/onboarding.types";
 
 export default function Index() {
-  const insets = useSafeAreaInsets();
-
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const { signUp } = useAuth()
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -33,24 +33,44 @@ export default function Index() {
 
   const isAnswered = () => {
     if (!currentQuestion) return false;
-
     const value = answers[currentQuestion.id];
-
     if (!currentQuestion.required) return true;
-
     return value !== undefined && value !== null && value !== "";
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (!currentQuestion) return;
-
     if (!isAnswered()) return;
 
-    if (currentIndex < visibleQuestions.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      console.log("Onboarding complete:", answers);
+    // After password question, create account immediately
+    if (currentQuestion.id === 'password') {
+      try {
+        setLoading(true)
+        await signUp(answers.username!, answers.password!)
+      } catch (error) {
+        console.error('Signup failed:', error)
+        return
+      } finally {
+        setLoading(false)
+      }
     }
+
+    // Last question — generate context
+    if (currentIndex === visibleQuestions.length - 1) {
+      try {
+        setLoading(true)
+        await generateAndStoreContext(answers)
+        console.log('Onboarding complete!')
+        // TODO: navigate to main app
+      } catch (error) {
+        console.error('Context generation failed:', error)
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
+
+    setCurrentIndex((prev) => prev + 1)
   };
 
   const handleBack = () => {
@@ -88,7 +108,7 @@ export default function Index() {
           onPress={handleBack}
           style={{
             position: "absolute",
-            top: insets.top + 20,
+            top: 60,
             left: 20,
             paddingVertical: 8,
             paddingHorizontal: 12,
@@ -97,6 +117,6 @@ export default function Index() {
           <Text style={{ color: "#A67B5B", fontSize: 16 }}>Back</Text>
         </Pressable>
       ) : null}
-    </ThemedView>
+    </View>
   );
 }
