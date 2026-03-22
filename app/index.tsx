@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import QuestionRenderer from "../components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "../services/onboarding-quiz";
-import { OnboardingAnswers } from "../services/onboarding.types";
-import { generateAndStoreContext } from "../services/generateContext";
-import { useAuth } from "../hooks/useAuth";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { ThemedView } from "@/components/themed-view";
+import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "@/services/onboarding-quiz";
+import { OnboardingAnswers } from "@/services/onboarding.types";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
@@ -87,12 +88,12 @@ export default function Index() {
   }
 
   return (
-    <View style={{ flex: 1 }}>
-      {loading ? (
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-          <Text>Setting up your profile...</Text>
-        </View>
-      ) : (
+    <ThemedView
+      style={{
+        flex: 1,
+      }}
+    >
+      <SafeAreaView style={{ flex: 1 }}>
         <QuestionRenderer
           question={currentQuestion}
           answers={answers}
@@ -100,9 +101,9 @@ export default function Index() {
           onContinue={handleContinue}
           canContinue={isAnswered()}
         />
-      )}
+      </SafeAreaView>
 
-      {currentIndex > 0 && !loading ? (
+      {currentIndex > 0 ? (
         <Pressable
           onPress={handleBack}
           style={{

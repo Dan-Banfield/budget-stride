@@ -45,11 +45,13 @@ export default function QuestionRenderer({
   const renderInput = () => {
     switch (question.type) {
       case "text":
+      case "password":
         return (
           <OnboardingText
             value={typeof value === "string" ? value : ""}
             onChange={(newValue) => onChange(question.id, newValue)}
             placeholder={question.placeholder}
+            type={question.type}
           />
         );
 
@@ -65,7 +67,8 @@ export default function QuestionRenderer({
       case "number":
         return (
           <OnboardingAge
-            value={typeof value === "number" ? value : 0}
+            value={typeof value === "number" ? value : 18}
+            min={8}
             onChange={(newValue) => onChange(question.id, newValue)}
           />
         );
