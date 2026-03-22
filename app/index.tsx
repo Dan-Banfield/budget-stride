@@ -6,6 +6,7 @@ import { ThemedView } from "@/components/themed-view";
 import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
 import { onboardingQuestions } from "@/services/onboarding-quiz";
 import { OnboardingAnswers } from "@/services/onboarding.types";
+import { generateAndStoreContext } from "@/services/generateContext";
 
 export default function Index() {
   const insets = useSafeAreaInsets();
