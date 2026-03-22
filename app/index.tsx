@@ -6,13 +6,15 @@ import { OnboardingAnswers } from "@/services/onboarding.types";
 import { router } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { Alert, Pressable, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
   const { signUp } = useAuth();
+
+  const insets = useSafeAreaInsets();
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -42,7 +44,6 @@ export default function Index() {
   const handleContinue = async () => {
     if (!isAnswered()) return;
 
-    // Validate userName
     if (currentQuestion.id === "userName") {
       const userName = answers.userName!;
       if (userName.length > 16) {
@@ -58,7 +59,6 @@ export default function Index() {
       }
     }
 
-    // Validate password and create account
     if (currentQuestion.id === "password") {
       const password = answers.password!;
       if (password.length < 6) {
@@ -92,7 +92,6 @@ export default function Index() {
       }
     }
 
-    // Last question — generate context
     if (currentIndex === visibleQuestions.length - 1) {
       try {
         setLoading(true);
@@ -116,17 +115,23 @@ export default function Index() {
     }
   };
 
-  // Should not reach this point. If we do, no questions were added
   if (!currentQuestion) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#E4D5B4",
+        }}
+      >
         <Text>No onboarding questions available.</Text>
       </View>
     );
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: "#E4D5B4" }}>
       {loading ? (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -134,7 +139,13 @@ export default function Index() {
           <Text>Setting up your profile...</Text>
         </View>
       ) : (
-        <SafeAreaView style={{ flex: 1 }}>
+        <View
+          style={{
+            flex: 1,
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+          }}
+        >
           <QuestionRenderer
             question={currentQuestion}
             answers={answers}
@@ -142,7 +153,7 @@ export default function Index() {
             onContinue={handleContinue}
             canContinue={isAnswered()}
           />
-        </SafeAreaView>
+        </View>
       )}
 
       {currentIndex > 0 && !loading ? (
@@ -150,10 +161,11 @@ export default function Index() {
           onPress={handleBack}
           style={{
             position: "absolute",
-            top: 60,
+            top: insets.top + 10,
             left: 20,
             paddingVertical: 8,
             paddingHorizontal: 12,
+            zIndex: 10,
           }}
         >
           <Text style={{ color: "#A67B5B", fontSize: 16 }}>Back</Text>

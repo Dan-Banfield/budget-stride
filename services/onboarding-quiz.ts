@@ -38,7 +38,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     id: "password",
     label: `Nice to meet you! Now, choose a password...`,
     description: "Make sure it's secure!",
-    type: "password", // TODO: change to a password box
+    type: "password",
     required: true,
   },
   {
@@ -87,6 +87,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     shouldAsk: (a) =>
       a.employmentStatus === "employed" ||
       a.employmentStatus === "employedStudent",
+    required: true,
   },
   {
     id: "supportIncome",
@@ -128,6 +129,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     label: "Do you spend money on smoking or vaping?",
     type: "boolean",
     shouldAsk: (a) => (a.age ?? 0) >= 18,
+    required: true,
   },
   {
     id: "wantsToReduceSmoking",
