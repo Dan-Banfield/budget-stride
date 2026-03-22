@@ -1,11 +1,15 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import QuestionRenderer from "../../components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "../../scripts/services/onboarding-quiz";
-import { OnboardingAnswers } from "../../scripts/services/onboarding.types";
+import { ThemedView } from "@/components/themed-view";
+import QuestionRenderer from "../components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "../scripts/services/onboarding-quiz";
+import { OnboardingAnswers } from "../scripts/services/onboarding.types";
 
 export default function Index() {
+  const insets = useSafeAreaInsets();
+
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -64,7 +68,15 @@ export default function Index() {
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <ThemedView
+      style={{
+        flex: 1,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
+    >
       <QuestionRenderer
         question={currentQuestion}
         answers={answers}
@@ -78,7 +90,7 @@ export default function Index() {
           onPress={handleBack}
           style={{
             position: "absolute",
-            top: 60,
+            top: insets.top + 20,
             left: 20,
             paddingVertical: 8,
             paddingHorizontal: 12,
@@ -87,6 +99,6 @@ export default function Index() {
           <Text style={{ color: "#A67B5B", fontSize: 16 }}>Back</Text>
         </Pressable>
       ) : null}
-    </View>
+    </ThemedView>
   );
 }
