@@ -3,9 +3,9 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedView } from "@/components/themed-view";
-import QuestionRenderer from "../components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "../scripts/services/onboarding-quiz";
-import { OnboardingAnswers } from "../scripts/services/onboarding.types";
+import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "@/services/onboarding-quiz";
+import { OnboardingAnswers } from "@/services/onboarding.types";
 
 export default function Index() {
   const insets = useSafeAreaInsets();

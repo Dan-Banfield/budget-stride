@@ -38,7 +38,7 @@ export interface OnboardingQuestion {
  * NOTE: Description is meant to be shown on the UI as a footer to the question.
  */
 export const onboardingQuestions: OnboardingQuestion[] = [
-	// Getting User name
+  // Getting User name
   {
     // Imperative the Agent remembers this to use during processes, such as the Weekly Wrapped, for personalisation.
     id: "userName",
@@ -49,7 +49,8 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     // To be utilised in Notification pushes
     id: "agentName",
-    label: (a) => `Hey, ${a.userName ?? "there"}! I forgot my name... do you know it?`,
+    label: (a) =>
+      `Hey, ${a.userName ?? "there"}! I forgot my name... do you know it?`,
     type: "text",
     required: true,
   },
@@ -70,9 +71,9 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     options: [
       { label: "Employed", value: "employed" }, // Agent may be more lenient due to less stress from higher spending.
       { label: "Student", value: "unemployedStudent" }, // Agent may infer lower income, due to student status.
-      { label: "Unemployed", value: "unemployed"}, // Agent may infer lower 
-      { label: "Working Student", value: "employedStudent"}, // Agent may be slightly more lenient with spending.
-      { label: "Other", value: "other" }, 
+      { label: "Unemployed", value: "unemployed" }, // Agent may infer lower
+      { label: "Working Student", value: "employedStudent" }, // Agent may be slightly more lenient with spending.
+      { label: "Other", value: "other" },
     ],
   },
 
@@ -82,15 +83,18 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     description: "You can skip this step if desired \n (but it would help!).",
     type: "textbox",
     required: false,
-    shouldAsk: (a) => a.employmentStatus === "other"
+    shouldAsk: (a) => a.employmentStatus === "other",
   },
 
   {
     id: "incomeSource",
     label: "What is the Payee name of your employer in your bank statement?",
-    description: (a) => `This will help ${a.agentName ?? "the Agent"} interpret your statements`,
+    description: (a) =>
+      `This will help ${a.agentName ?? "the Agent"} interpret your statements`,
     type: "text",
-    shouldAsk: (a) => a.employmentStatus === "employed" || a.employmentStatus === "employedStudent",
+    shouldAsk: (a) =>
+      a.employmentStatus === "employed" ||
+      a.employmentStatus === "employedStudent",
   },
 
   {
@@ -98,11 +102,14 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     label: "Do you receive any consistent extra income?",
     description: "Student finance, family, benefits etc",
     type: "boolean",
-    shouldAsk: (a) => a.employmentStatus === "employed" || a.employmentStatus === "employedStudent",
+    shouldAsk: (a) =>
+      a.employmentStatus === "employed" ||
+      a.employmentStatus === "employedStudent",
   },
   {
     id: "supportIncomeVolume",
-    label: "Tell me a bit about that, how much do you receive? Could you tell me their name(s)?",
+    label:
+      "Tell me a bit about that, how much do you receive? Could you tell me their name(s)?",
     type: "textbox",
     shouldAsk: (a) => a.supportIncome == true,
   },
@@ -111,15 +118,15 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     label: "Tell me about your housing conditions!",
     type: "single-select",
     options: [
-      {label: "Student Accomodation", value: "studentAccomodation"}, // Agent may infer lower income, due to student status.
-      {label: "Renting (Alone)", value: "rentingAlone"},
-      {label: "Renting (Shared)", value: "rentingShared"},
-      {label: "Living with Parents", value: "withParents"}, // Agent may infer lower standard living costs.
-      {label: "Living with Partner", value: "withPartner"} // Agent may infer higher standard living costs.
+      { label: "Student Accomodation", value: "studentAccomodation" }, // Agent may infer lower income, due to student status.
+      { label: "Renting (Alone)", value: "rentingAlone" },
+      { label: "Renting (Shared)", value: "rentingShared" },
+      { label: "Living with Parents", value: "withParents" }, // Agent may infer lower standard living costs.
+      { label: "Living with Partner", value: "withPartner" }, // Agent may infer higher standard living costs.
     ],
     required: true,
   },
-  
+
   {
     id: "debtRepayments",
     label: "Do you have any monthly repayments?",
@@ -163,7 +170,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
       { label: "Maybe", value: "maybe" }, // Agent may gently and infrequently state savings in relation to reductions in drinking.
       { label: "No", value: "no" }, // Agent is blacklisted from singling out drinking habits.
     ],
-    placeholder: "No", 
+    placeholder: "No",
     shouldAsk: (a) => a.drinkingStatus === true,
   },
 
@@ -193,7 +200,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     id: "overspendAreas",
     label: "What do you feel you overspend on?",
     description: "If you're unsure, you can skip this question, however this.",
-    type: "textbox", 
+    type: "textbox",
   },
 
   {
@@ -204,7 +211,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     options: [
       { label: "No Savings", value: "none" }, // Agent may impose greater severity on adherence to sensible financial choices, due to a lack of a safety net.
       { label: "Some", value: "some" },
-      { label: "Comfortable", value: "comfortable" }, 
+      { label: "Comfortable", value: "comfortable" },
     ],
   },
 
@@ -227,7 +234,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     type: "single-select",
     options: [
       { label: "Yes, seriously", value: "high" }, // Agent may infer they could be less imposing.
-      { label: "A bit", value: "medium" }, 
+      { label: "A bit", value: "medium" },
       { label: "Not really", value: "low" }, // Agent may need to be more convincing over certain critiques.
     ],
   },
@@ -240,10 +247,10 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     type: "single-select",
     required: true,
     options: [
-      { label: "Gently", value: "gentle" }, 
+      { label: "Gently", value: "gentle" },
       { label: "Honestly", value: "honest" },
       { label: "Brutally honestly", value: "brutal" },
-      { label: "Rudely", value: "rude"}
+      { label: "Rudely", value: "rude" },
     ],
   },
 ];

@@ -1,10 +1,8 @@
 import React from "react";
 import { Text, View } from "react-native";
 
-import {
-    OnboardingQuestion
-} from "../../../scripts/services/onboarding-quiz";
-import { OnboardingAnswers } from "../../../scripts/services/onboarding.types";
+import { OnboardingQuestion } from "../../../services/onboarding-quiz";
+import { OnboardingAnswers } from "../../../services/onboarding.types";
 
 import OnboardingAge from "./onboarding-age";
 import OnboardingBoolean from "./onboarding-boolean";
@@ -17,7 +15,10 @@ import OnboardingMoney from "./onboarding-value";
 interface QuestionRendererProps {
   question: OnboardingQuestion;
   answers: OnboardingAnswers;
-  onChange: (id: keyof OnboardingAnswers, value: string | number | boolean) => void;
+  onChange: (
+    id: keyof OnboardingAnswers,
+    value: string | number | boolean,
+  ) => void;
   onContinue: () => void;
   canContinue: boolean;
 }
