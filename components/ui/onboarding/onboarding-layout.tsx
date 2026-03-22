@@ -1,11 +1,14 @@
-import React from "react";
 import {
     Image,
+    Keyboard,
+    KeyboardAvoidingView,
+    Platform,
     Pressable,
     SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
+    TouchableWithoutFeedback,
     View,
 } from "react-native";
 import horseImage from "../../../assets/images/horse-standard.png";
@@ -20,7 +23,7 @@ interface OnboardingLayoutProps {
 }
 
 /**
- * Handle the background layer and buttons that are consistent across all Onboarding views. 
+ * Handle the background layer and buttons that are consistent across all Onboarding views.
  */
 export default function OnboardingLayout({
   title,
@@ -32,36 +35,53 @@ export default function OnboardingLayout({
 }: OnboardingLayoutProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.topBar}>
-        <Text style={styles.topBarText}>Onboarding</Text>
-      </View>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={80}
+      >
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View style={{ flex: 1 }}>
+            
+            {/* Top Bar */}
+            <View style={styles.topBar}>
+              <Text style={styles.topBarText}>Onboarding</Text>
+            </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.content}>
-          <Text style={styles.title}>{title}</Text>
+            {/* Content */}
+            <ScrollView
+              contentContainerStyle={styles.scrollContent}
+              keyboardShouldPersistTaps="handled"
+            >
+              <View style={styles.content}>
+                <Text style={styles.title}>{title}</Text>
 
-          {description ? (
-            <Text style={styles.description}>{description}</Text>
-          ) : null}
+                {description ? (
+                  <Text style={styles.description}>{description}</Text>
+                ) : null}
 
-          <View style={styles.inputArea}>{children}</View>
+                <View style={styles.inputArea}>{children}</View>
 
-          <View style={styles.imageWrapper}>
-            <Image source={horseImage} style={styles.image} resizeMode="cover" />
+                <View style={styles.imageWrapper}>
+                  <Image source={horseImage} style={styles.image} resizeMode="cover" />
+                </View>
+
+                <Pressable
+                  onPress={onContinue}
+                  disabled={continueDisabled}
+                  style={[
+                    styles.continueButton,
+                    continueDisabled && styles.continueButtonDisabled,
+                  ]}
+                >
+                  <Text style={styles.continueButtonText}>{buttonLabel}</Text>
+                </Pressable>
+              </View>
+            </ScrollView>
+
           </View>
-
-          <Pressable
-            onPress={onContinue}
-            disabled={continueDisabled}
-            style={[
-              styles.continueButton,
-              continueDisabled && styles.continueButtonDisabled,
-            ]}
-          >
-            <Text style={styles.continueButtonText}>{buttonLabel}</Text>
-          </Pressable>
-        </View>
-      </ScrollView>
+        </TouchableWithoutFeedback>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

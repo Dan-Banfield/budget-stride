@@ -59,6 +59,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     id: "age",
     label: "How old are you?",
     type: "number",
+    placeholder: "18",
     required: true,
   },
   {
@@ -123,15 +124,6 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     id: "debtRepayments",
     label: "Do you have any monthly repayments?",
     type: "boolean",
-    required: true,
-  },
-
-  {
-    // Gives the user the option to whitelist certain transactions from influencing the Agent's decisions.
-    id: "essentialSubscriptionsWhitelist",
-    label: "Any Subscriptions you rely on, or general Payee's to whitelist?",
-    description: (a) => `Anything you enter here will be whitelisted from ${a.agentName ?? "the Agent"}'s analysis...`,
-    type: "textbox",
     required: true,
   },
 

@@ -18,7 +18,7 @@ export default function OnboardingAge({
   value,
   onChange,
   min = 0,
-  max = 120,
+  max = 100,
 }: OnboardingAgeProps) {
   const handleIncrement = () => {
     if (value < max) onChange(value + 1);
