@@ -27,36 +27,37 @@ export interface OnboardingQuestion {
 export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "userName",
-    label: "Hi! What's your name?",
+    label: "Hey there! What's your name?",
     description:
-      "This will be your username and how the agent addresses you. Max 16 characters, no spaces.",
+      "This will be your username, and is how Horsey will addresses you!\n(Maximum 16 characters, and no spaces!)",
     type: "text",
     required: true,
   },
   {
     id: "password",
-    label: "Choose a password",
+    label: `Nice to meet you! Now, choose a password...`,
     description: "Must be at least 6 characters",
-    type: "text",
+    type: "text", // TODO: change to a password box
     required: true,
   },
   {
     id: "agentName",
     label: (a) =>
-      `Hey, ${a.userName ?? "there"}! I forgot my name... what're you gonna call me?`,
+      `Hey, ${a.userName ?? ""}, I forgot my name... what're you gonna call me?`,
     type: "text",
     required: true,
   },
   {
     id: "age",
     label: "How old are you?",
+    description: "This will be used to personalise your preferences.",
     type: "number",
     placeholder: "18",
     required: true,
   },
   {
     id: "employmentStatus",
-    label: "Which best describes you?",
+    label: "What best describes you?",
     type: "single-select",
     required: true,
     options: [
@@ -77,7 +78,8 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "incomeSource",
-    label: "What is the Payee name of your employer in your bank statement?",
+    label:
+      "What is the name of your employer as it appears in your bank statements?",
     description: (a) =>
       `This will help ${a.agentName ?? "the Agent"} interpret your statements`,
     type: "text",
