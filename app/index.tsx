@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedView } from "@/components/themed-view";
 import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
@@ -71,19 +71,17 @@ export default function Index() {
     <ThemedView
       style={{
         flex: 1,
-        paddingTop: insets.top,
-        paddingBottom: insets.bottom,
-        paddingLeft: insets.left,
-        paddingRight: insets.right,
       }}
     >
-      <QuestionRenderer
-        question={currentQuestion}
-        answers={answers}
-        onChange={handleChange}
-        onContinue={handleContinue}
-        canContinue={isAnswered()}
-      />
+      <SafeAreaView style={{ flex: 1 }}>
+        <QuestionRenderer
+          question={currentQuestion}
+          answers={answers}
+          onChange={handleChange}
+          onContinue={handleContinue}
+          canContinue={isAnswered()}
+        />
+      </SafeAreaView>
 
       {currentIndex > 0 ? (
         <Pressable
