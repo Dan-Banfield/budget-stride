@@ -1,19 +1,16 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-import { ThemedView } from "@/components/themed-view";
-import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "@/services/onboarding-quiz";
-import { OnboardingAnswers } from "@/services/onboarding.types";
-import { generateAndStoreContext } from "@/services/generateContext";
+import QuestionRenderer from "../components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "../services/onboarding-quiz";
+import { OnboardingAnswers } from "../services/onboarding.types";
+import { generateAndStoreContext } from "../services/generateContext";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Index() {
-  const insets = useSafeAreaInsets();
-
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
+  const { signUp } = useAuth()
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -44,21 +41,35 @@ export default function Index() {
     if (!currentQuestion) return;
     if (!isAnswered()) return;
 
-    if (currentIndex < visibleQuestions.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      // Last question — generate context and store in db
+    // After password question, create account immediately
+    if (currentQuestion.id === 'password') {
       try {
-        setLoading(true);
-        await generateAndStoreContext(answers);
-        console.log("Onboarding complete and context stored!");
-        // TODO: navigate to main app here
+        setLoading(true)
+        await signUp(answers.username!, answers.password!)
       } catch (error) {
-        console.error("Failed to generate context:", error);
+        console.error('Signup failed:', error)
+        return
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
     }
+
+    // Last question — generate context
+    if (currentIndex === visibleQuestions.length - 1) {
+      try {
+        setLoading(true)
+        await generateAndStoreContext(answers)
+        console.log('Onboarding complete!')
+        // TODO: navigate to main app
+      } catch (error) {
+        console.error('Context generation failed:', error)
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
+
+    setCurrentIndex((prev) => prev + 1)
   };
 
   const handleBack = () => {
@@ -76,29 +87,27 @@ export default function Index() {
   }
 
   return (
-    <ThemedView
-      style={{
-        flex: 1,
-        paddingTop: insets.top,
-        paddingBottom: insets.bottom,
-        paddingLeft: insets.left,
-        paddingRight: insets.right,
-      }}
-    >
-      <QuestionRenderer
-        question={currentQuestion}
-        answers={answers}
-        onChange={handleChange}
-        onContinue={handleContinue}
-        canContinue={isAnswered()}
-      />
+    <View style={{ flex: 1 }}>
+      {loading ? (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <Text>Setting up your profile...</Text>
+        </View>
+      ) : (
+        <QuestionRenderer
+          question={currentQuestion}
+          answers={answers}
+          onChange={handleChange}
+          onContinue={handleContinue}
+          canContinue={isAnswered()}
+        />
+      )}
 
       {currentIndex > 0 && !loading ? (
         <Pressable
           onPress={handleBack}
           style={{
             position: "absolute",
-            top: insets.top + 20,
+            top: 60,
             left: 20,
             paddingVertical: 8,
             paddingHorizontal: 12,
@@ -107,6 +116,6 @@ export default function Index() {
           <Text style={{ color: "#A67B5B", fontSize: 16 }}>Back</Text>
         </Pressable>
       ) : null}
-    </ThemedView>
+    </View>
   );
 }

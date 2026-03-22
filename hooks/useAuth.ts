@@ -1,18 +1,8 @@
-/**
- * imports to connect with database
- */
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import { Session, User } from '@supabase/supabase-js'
 
-/**
- * creates a new function to autheenticate a user 
- * @returns data object
- */
-export function useAuth()
- {
-
-
+export function useAuth() {
   const [user, setUser] = useState<User | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
@@ -34,7 +24,7 @@ export function useAuth()
     return () => subscription.unsubscribe()
   }, [])
 
-  async function signUp(username: string, password: string, horseName: string) {
+  async function signUp(username: string, password: string, horseName?: string) {
     const dummyEmail = `${username}@budgetstride.com`
     
     const { data, error } = await supabase.auth.signUp({
@@ -44,12 +34,10 @@ export function useAuth()
 
     if (error) throw error
 
-    // Create profile in initialisation table
-    
     await supabase.from('initialisation').insert({
       user_id: data.user?.id,
       username,
-      horse_name: horseName
+      horse_name: horseName ?? null
     })
   }
 
