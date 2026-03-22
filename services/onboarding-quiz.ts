@@ -28,7 +28,8 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "userName",
     label: "Hi! What's your name?",
-    description: "This will be your username and how the agent addresses you. Max 16 characters, no spaces.",
+    description:
+      "This will be your username and how the agent addresses you. Max 16 characters, no spaces.",
     type: "text",
     required: true,
   },
@@ -42,7 +43,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "agentName",
     label: (a) =>
-      `Hey, ${a.userName ?? "there"}! I forgot my name... do you know it?`,
+      `Hey, ${a.userName ?? "there"}! I forgot my name... what're you gonna call me?`,
     type: "text",
     required: true,
   },
@@ -68,8 +69,8 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "otherSelected",
-    label: "Oh? Tell me more so I can understand!",
-    description: "You can skip this step if desired \n (but it would help!).",
+    label: "Tell me more so I can help!",
+    description: "You can skip this step if desired\n(but it would help!).",
     type: "textbox",
     required: false,
     shouldAsk: (a) => a.employmentStatus === "other",
@@ -86,7 +87,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "supportIncome",
-    label: "Do you receive any consistent extra income?",
+    label: "Do you receive any consistent additional income?",
     description: "Student finance, family, benefits etc",
     type: "boolean",
     shouldAsk: (a) =>
@@ -95,7 +96,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "supportIncomeVolume",
-    label: "Tell me a bit about that, how much do you receive? Could you tell me their name(s)?",
+    label: "Tell me a bit about that, could you tell me their name?",
     type: "textbox",
     shouldAsk: (a) => a.supportIncome == true,
   },
@@ -115,6 +116,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "debtRepayments",
     label: "Do you have any monthly repayments?",
+    description: "(money that you owe on a consistent basis).",
     type: "boolean",
     required: true,
   },
@@ -138,20 +140,20 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   {
     id: "drinkingStatus",
     label: "Be honest, do you spend a lot of money on alcohol?",
-    description: "It's ok, I wont judge...",
+    description: "It's okay, I don't judge!",
     type: "boolean",
     shouldAsk: (a) => (a.age ?? 0) >= 18,
   },
   {
     id: "wantsToReduceDrinking",
-    label: "Would you like to drink less?",
+    label: "Would you like to cut back on drinking?",
     type: "single-select",
     options: [
       { label: "Yes", value: "yes" },
       { label: "Maybe", value: "maybe" },
       { label: "No", value: "no" },
     ],
-    placeholder: "No",
+    placeholder: "No!",
     shouldAsk: (a) => a.drinkingStatus === true,
   },
   {
@@ -162,8 +164,8 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "wantsToReduceNightsOut",
-    label: "Want help cutting back on that?",
-    description: "It's okay to like a night out...",
+    label: "Want help cutting back on your time out?",
+    description: "The occassional night out isn't a bad thing!",
     type: "single-select",
     options: [
       { label: "Yes", value: "yes" },
@@ -175,7 +177,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "overspendAreas",
-    label: "What do you feel you overspend on?",
+    label: "What do you feel you overspend on? If anything...",
     description: "If you're unsure, you can skip this question.",
     type: "textbox",
   },
@@ -192,7 +194,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "primaryGoal",
-    label: "What matters most right now?",
+    label: "What matters most to you right now?",
     type: "single-select",
     required: true,
     options: [
@@ -204,7 +206,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "willingnessToChange",
-    label: "Be honest — are you willing to cut back?",
+    label: "How willing are you to make sacrifices to achieve your goal?",
     type: "single-select",
     options: [
       { label: "Yes, seriously", value: "high" },
@@ -214,7 +216,7 @@ export const onboardingQuestions: OnboardingQuestion[] = [
   },
   {
     id: "accountabilityStyle",
-    label: "How should I keep you on track?",
+    label: "To what degree should I keep you on track?",
     type: "single-select",
     required: true,
     options: [

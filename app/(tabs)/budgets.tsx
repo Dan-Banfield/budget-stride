@@ -7,7 +7,7 @@ export default function BudgetsScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: "#F5F5DC" }}>
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
         <Text style={{ color: "#A67B5B", fontSize: 18 }}>
-          Blank Budgets Page
+          //TODO: Add budgets page!
         </Text>
       </View>
     </SafeAreaView>

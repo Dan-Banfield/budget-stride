@@ -1,15 +1,12 @@
-import { supabase } from '../lib/supabase'
-
+import { supabase } from "../lib/supabase";
 
 export function useProfile() {
   async function updateHorseName(userId: string, newHorseName: string) {
     const { error } = await supabase
-      .from('initialisation')
+      .from("initialisation")
       .update({ horse_name: newHorseName })
-      .eq('user_id', userId)
-    if (error) throw error
+      .eq("user_id", userId);
+    if (error) throw error;
   }
-
-
-  return { updateHorseName }
+  return { updateHorseName };
 }

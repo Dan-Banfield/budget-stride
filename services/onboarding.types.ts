@@ -5,11 +5,7 @@ export type EmploymentStatus =
   | "employedStudent"
   | "other";
 
-export type SupportIncomeFrequency =
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "random";
+export type SupportIncomeFrequency = "daily" | "weekly" | "monthly" | "random";
 
 export type HousingInfo =
   | "studentAccomodation"
@@ -30,11 +26,7 @@ export type PrimaryGoal =
 
 export type WillingnessToChange = "high" | "medium" | "low";
 
-export type AccountabilityStyle =
-  | "gentle"
-  | "honest"
-  | "brutal"
-  | "rude";
+export type AccountabilityStyle = "gentle" | "honest" | "brutal" | "rude";
 
 export interface OnboardingAnswers {
   userName?: string;

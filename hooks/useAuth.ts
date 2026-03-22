@@ -1,60 +1,78 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../lib/supabase'
-import { Session, User } from '@supabase/supabase-js'
+import { supabase } from "@/lib/supabase";
+import { Session, User } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
 
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null)
-  const [session, setSession] = useState<Session | null>(null)
-  const [loading, setLoading] = useState(true)
+  // The object can hold either a User, or null
+  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Get existing session on app load
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
+      setSession(session);
+      // Null conditional operator, returns null, null coalescing checks if result returned is null
+      setUser(session?.user ?? null);
+      setLoading(false);
+    });
 
     // Listen for login/logout changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-    })
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+    });
 
-    return () => subscription.unsubscribe()
-  }, [])
+    return () => subscription.unsubscribe();
+  }, []);
 
-  async function signUp(username: string, password: string, horseName?: string) {
-    const dummyEmail = `${username}@budgetstride.com`
-    
+  async function signUp(
+    username: string,
+    password: string,
+    horseName?: string,
+  ) {
+    // Allow the use of an e-mail instead of a username for Supabase auth
+    const dummyEmail = `${username}@budgetstride.com`;
+
     const { data, error } = await supabase.auth.signUp({
       email: dummyEmail,
-      password
-    })
+      password,
+    });
 
-    if (error) throw error
+    if (error) {
+      console.log(error);
+      throw error;
+    }
 
-    await supabase.from('initialisation').insert({
+    await supabase.from("initialisation").insert({
       user_id: data.user?.id,
       username,
-      horse_name: horseName ?? null
-    })
+      horse_name: horseName ?? null,
+    });
   }
 
   async function signIn(username: string, password: string) {
-    const dummyEmail = `${username}@budgetstride.com`
+    const dummyEmail = `${username}@budgetstride.com`;
 
     const { error } = await supabase.auth.signInWithPassword({
       email: dummyEmail,
-      password
-    })
+      password,
+    });
 
-    if (error) throw error
+    if (error) {
+      console.log(error);
+      throw error;
+    }
   }
 
   async function signOut() {
-    const { error } = await supabase.auth.signOut()
-    if (error) throw error
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      console.log(error);
+      throw error;
+    }
   }
 
   return {
@@ -63,6 +81,6 @@ export function useAuth() {
     loading,
     signUp,
     signIn,
-    signOut
-  }
+    signOut,
+  };
 }

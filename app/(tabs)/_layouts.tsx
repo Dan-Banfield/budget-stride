@@ -1,5 +1,4 @@
 import { Tabs } from "expo-router";
-// Make sure to install lucide-react-native, not lucide-react
 import { FileText, PieChart, User, Wallet } from "lucide-react-native";
 
 export default function TabsLayout() {
@@ -8,12 +7,12 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: "#A67B5B",
-        tabBarInactiveTintColor: "rgba(166, 123, 91, 0.6)", // #A67B5B at 60% opacity
+        tabBarInactiveTintColor: "rgba(166, 123, 91, 0.6)",
         tabBarStyle: {
           backgroundColor: "#E4D5B4",
           borderTopColor: "#A67B5B",
           borderTopWidth: 2,
-          height: 80, // slightly taller for safe area on mobile
+          height: 80,
           paddingBottom: 20,
         },
         tabBarLabelStyle: {

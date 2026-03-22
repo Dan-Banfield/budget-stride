@@ -12,12 +12,12 @@ async function getAiResult(systemPrompt: string, input: string) {
   const apiKey = process.env.EXPO_PUBLIC_GROQ_API_KEY;
 
   // Fetch user context to personalise the prompt
-  const userContext = await fetchUserContext()
+  const userContext = await fetchUserContext();
 
   // Append context to system prompt if it exists
   const personalisedPrompt = userContext
     ? `${systemPrompt}\n\nUser context: ${userContext}`
-    : systemPrompt
+    : systemPrompt;
 
   const response = await fetch(
     "https://api.groq.com/openai/v1/chat/completions",

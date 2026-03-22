@@ -1,13 +1,12 @@
-import React, { useMemo, useState } from "react";
-import { Alert, Pressable, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-
 import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
 import { useAuth } from "@/hooks/useAuth";
 import { generateAndStoreContext } from "@/services/generateContext";
 import { onboardingQuestions } from "@/services/onboarding-quiz";
 import { OnboardingAnswers } from "@/services/onboarding.types";
 import { router } from "expo-router";
+import React, { useMemo, useState } from "react";
+import { Alert, Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
@@ -41,7 +40,6 @@ export default function Index() {
   };
 
   const handleContinue = async () => {
-    if (!currentQuestion) return;
     if (!isAnswered()) return;
 
     // Validate userName
@@ -118,6 +116,7 @@ export default function Index() {
     }
   };
 
+  // Should not reach this point. If we do, no questions were added
   if (!currentQuestion) {
     return (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
