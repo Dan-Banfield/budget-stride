@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import QuestionRenderer from "../../components/ui/onboarding/question-renderer";
-import { onboardingQuestions } from "../../services/onboarding-quiz";
-import { OnboardingAnswers } from "../../services/onboarding.types";
-import { generateAndStoreContext } from "../../services/generateContext";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { ThemedView } from "@/components/themed-view";
+import QuestionRenderer from "@/components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "@/services/onboarding-quiz";
+import { OnboardingAnswers } from "@/services/onboarding.types";
 
 export default function Index() {
+  const insets = useSafeAreaInsets();
+
   const [answers, setAnswers] = useState<OnboardingAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const visibleQuestions = useMemo(() => {
     return onboardingQuestions.filter((question) =>
@@ -44,14 +48,14 @@ export default function Index() {
     } else {
       // Last question — generate context and store in db
       try {
-        setLoading(true)
-        await generateAndStoreContext(answers)
-        console.log("Onboarding complete and context stored!")
+        setLoading(true);
+        await generateAndStoreContext(answers);
+        console.log("Onboarding complete and context stored!");
         // TODO: navigate to main app here
       } catch (error) {
-        console.error("Failed to generate context:", error)
+        console.error("Failed to generate context:", error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
     }
   };
@@ -71,27 +75,29 @@ export default function Index() {
   }
 
   return (
-    <View style={{ flex: 1 }}>
-      {loading ? (
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-          <Text>Setting up your profile...</Text>
-        </View>
-      ) : (
-        <QuestionRenderer
-          question={currentQuestion}
-          answers={answers}
-          onChange={handleChange}
-          onContinue={handleContinue}
-          canContinue={isAnswered()}
-        />
-      )}
+    <ThemedView
+      style={{
+        flex: 1,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
+    >
+      <QuestionRenderer
+        question={currentQuestion}
+        answers={answers}
+        onChange={handleChange}
+        onContinue={handleContinue}
+        canContinue={isAnswered()}
+      />
 
       {currentIndex > 0 && !loading ? (
         <Pressable
           onPress={handleBack}
           style={{
             position: "absolute",
-            top: 60,
+            top: insets.top + 20,
             left: 20,
             paddingVertical: 8,
             paddingHorizontal: 12,
@@ -100,6 +106,6 @@ export default function Index() {
           <Text style={{ color: "#A67B5B", fontSize: 16 }}>Back</Text>
         </Pressable>
       ) : null}
-    </View>
+    </ThemedView>
   );
 }
