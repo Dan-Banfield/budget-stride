@@ -1,13 +1,68 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from "react";
+import { Pressable, Text, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import QuestionRenderer from "../../components/ui/onboarding/question-renderer";
+import { onboardingQuestions } from "../../scripts/services/onboarding-quiz";
+import { OnboardingAnswers } from "../../scripts/services/onboarding.types";
 
-export default function HomeScreen() {
+export default function Index() {
+  const [answers, setAnswers] = useState<OnboardingAnswers>({});
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const visibleQuestions = useMemo(() => {
+    return onboardingQuestions.filter((question) =>
+      question.shouldAsk ? question.shouldAsk(answers) : true
+    );
+  }, [answers]);
+
+  const currentQuestion = visibleQuestions[currentIndex];
+
+  const handleChange = (
+    id: keyof OnboardingAnswers,
+    value: string | number | boolean
+  ) => {
+    setAnswers((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+  };
+
+  const isAnswered = () => {
+    if (!currentQuestion) return false;
+
+    const value = answers[currentQuestion.id];
+
+    if (!currentQuestion.required) return true;
+
+    return value !== undefined && value !== null && value !== "";
+  };
+
+  const handleContinue = () => {
+    if (!currentQuestion) return;
+
+    if (!isAnswered()) return;
+
+    if (currentIndex < visibleQuestions.length - 1) {
+      setCurrentIndex((prev) => prev + 1);
+    } else {
+      console.log("Onboarding complete:", answers);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex((prev) => prev - 1);
+    }
+  };
+
+  if (!currentQuestion) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Text>No onboarding questions available.</Text>
+      </View>
+    );
+  }
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -77,22 +132,3 @@ export default function HomeScreen() {
     </ParallaxScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
