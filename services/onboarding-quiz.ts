@@ -9,7 +9,8 @@ export type QuestionType =
   | "value" // Amount of Money, marked with £
   | "single-select" // Dropdown of pre-defined answers in onboarding.types.ts
   | "boolean" // Yes/No toggles
-  | "textbox"; // Multi-line text answer.
+  | "textbox" // Multi-line text answer.
+  | "password"; // Bespoke to allow for Secure Password Entry
 
 export interface QuestionOption {
   label: string;
@@ -46,11 +47,19 @@ export const onboardingQuestions: OnboardingQuestion[] = [
     type: "text",
     required: true,
   },
+
+  {
+    id: "password",
+    label: (a) => `Hey, ${a.userName ?? "there"}! Let's set a password for your account!`,
+    description: "We do love security...",
+    type: "password",
+    required: true,
+  },
+
   {
     // To be utilised in Notification pushes
     id: "agentName",
-    label: (a) =>
-      `Hey, ${a.userName ?? "there"}! I forgot my name... do you know it?`,
+    label: `It seems I've forgotten my name... do you know it?`,
     type: "text",
     required: true,
   },
