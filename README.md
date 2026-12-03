@@ -15,8 +15,6 @@
   <img src="docs/media/hero-preview.png" alt="Budget Stride mobile UI renders showing onboarding, live push notification roast, and goal selection" width="100%" />
 </div>
 
-*UI previews above and below are rendered from the React Native component layouts and colour tokens (`#F5F5DC`, `#E4D5B4`, `#A67B5B`) in this repository.*
-
 ## Why we built Budget Stride
 
 Most budgeting apps tell you that you overspent at the end of the month, when the money is already gone. By the time a pie chart shows how much went to takeaways and pub tabs, the habit has already stuck.
